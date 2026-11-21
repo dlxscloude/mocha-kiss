@@ -40,13 +40,43 @@ apply_polybar() {
 	# rewrite colors file
 	cat > ${PATH_PBAR}/colors.ini <<- EOF
 		[color]
-		
-		BACKGROUND = ${element_bg}
-		FOREGROUND = ${element_fg}
+
+		;; -- Semantic aliases --
+		BACKGROUND   = ${element_bg}
+		FOREGROUND   = ${element_fg}
 		ALTBACKGROUND = ${altbackground}
 		ALTFOREGROUND = ${altforeground}
-		ACCENT = ${element_hl}
-		
+		ACCENT       = ${element_hl}
+		SECONDARY    = ${element_ac}
+
+		;; -- Full Catppuccin Mocha palette --
+		BASE         = #1e1e2e
+		MANTLE       = #181825
+		CRUST        = #11111b
+		SURFACE0     = #313244
+		SURFACE1     = #45475a
+		SURFACE2     = #585b70
+		OVERLAY0     = #6c7086
+		OVERLAY1     = #7f849c
+		OVERLAY2     = #9399b2
+		SUBTEXT0     = #a6adc8
+		SUBTEXT1     = #bac2de
+		TEXT         = #cdd6f4
+		ROSEWATER    = #f5e0dc
+		FLAMINGO     = #f2cdcd
+		PINK         = #f5c2e7
+		MAUVE        = #cba6f7
+		RED          = #f38ba8
+		MAROON       = #eba0ac
+		PEACH        = #fab387
+		YELLOW       = #f9e2af
+		GREEN        = #a6e3a1
+		TEAL         = #94e2d5
+		SKY          = #89dceb
+		SAPPHIRE     = #74c7ec
+		BLUE         = #89b4fa
+		LAVENDER     = #b4befe
+
 		BLACK = ${color0}
 		RED = ${color1}
 		GREEN = ${color2}
@@ -100,8 +130,8 @@ apply_rofi() {
 		    background:     ${element_bg};
 		    background-alt: ${altbackground};
 		    foreground:     ${element_fg};
-		    selected:       ${element_hl};
-		    active:         ${element_ac};
+		    selected:       ${element_ac};
+		    active:         ${element_hl};
 		    urgent:         ${element_ur};
 		}
 	EOF
@@ -134,6 +164,14 @@ apply_terminal() {
 			background = "${background}"
 			foreground = "${foreground}"
 			
+			[colors.cursor]
+			text = "${background}"
+			cursor = "#f5e0dc"
+
+			[colors.selection]
+			text = "${background}"
+			background = "#f5e0dc"
+
 			[colors.normal]
 			black   = "${color0}"
 			red     = "${color1}"
@@ -290,6 +328,7 @@ apply_dunst() {
 		-e "s/offset = .*/offset = $dunst_offset/g" \
 		-e "s/origin = .*/origin = $dunst_origin/g" \
 		-e "s/font = .*/font = $dunst_font/g" \
+		-e "s/corner_radius = .*/corner_radius = 12/g" \
 		-e "s/frame_width = .*/frame_width = $dunst_border/g" \
 		-e "s/separator_height = .*/separator_height = $dunst_separator/g" \
 		-e "s/line_height = .*/line_height = $dunst_separator/g"
@@ -301,13 +340,13 @@ apply_dunst() {
 		timeout = 2
 		background = "${background}"
 		foreground = "${foreground}"
-		frame_color = "${altbackground}"
+		frame_color = "${color5}"
 
 		[urgency_normal]
 		timeout = 5
 		background = "${background}"
 		foreground = "${foreground}"
-		frame_color = "${altbackground}"
+		frame_color = "${color5}"
 
 		[urgency_critical]
 		timeout = 0
