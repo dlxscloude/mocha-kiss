@@ -40,7 +40,7 @@ wdir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 wallpaper="$wdir/wallpapers/mocha-kiss.png"
 
 # Polybar
-polybar_font='JetBrains Mono:size=10;3'
+polybar_font='JetBrains Mono:size=10;2'
 
 # Rofi
 rofi_font='Iosevka 10'
@@ -58,16 +58,16 @@ geany_font='JetBrainsMono Nerd Font 10'
 gtk_font='Noto Sans 9'
 gtk_colors='prefer-dark'
 gtk_theme='Catppuccin-Mocha'
-icon_theme='Zafiro-Dark'
+icon_theme='Papirus-Mocha-Mauve'
 cursor_theme='Qogirr'
 
 # Openbox
 ob_theme='OB-Catppuccin-Mocha'
-ob_layout='C'
+ob_layout='LC'
 ob_font='JetBrains Mono'
 ob_font_size='10'
 ob_menu='menu-minimal.xml'
-ob_margin_t='50'
+ob_margin_t='42'
 ob_margin_b='10'
 ob_margin_l='10'
 ob_margin_r='10'
